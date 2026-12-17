@@ -50,8 +50,8 @@
     .total { font-size: 24px; font-weight: 900; color: #84cc16; }
     footer { border-top: 1px solid #243240; padding: 24px 0; text-align: center; font-size: 13px; color: #94a3b8; }
   </style>
-  </head>
-  <body>
+</head>
+<body>
   <div class="demo-bar">Live Preview built by <span>Salam Digital Studio</span> for Fixd Mobile Car Wash</div>
   <header>
     <div class="container nav">
@@ -66,7 +66,7 @@
       <p>We come directly to your home, villa, or office parking with our own water and power. Eco-friendly steam &amp; foam wash in 45 minutes.</p>
       <div class="actions">
         <a href="#book" class="btn-main">Calculate Price &amp; Book</a>
-        <a href="https://wa.me" target="_blank" class="btn-alt">WhatsApp Us</a>
+        <a href="#book" id="waHeroBtn" class="btn-alt">WhatsApp Us</a>
       </div>
       <div class="trust">
         <div class="t-card"><strong>45 Mins</strong><span>Doorstep Arrival</span></div>
@@ -115,25 +115,46 @@
     </section>
   </main>
   <footer>Fixd Mobile Car Wash &amp; Cleaning Services • Dubai Sports City, UAE • +971 50 924 4492</footer>
-
-  <script>
+    <script>
+    const phone = "971509244492";
+    const domain = ["api", "whatsapp", "com"].join(".");
     let mult = 0, vName = "Sedan / Coupe", base = 45, pName = "Express Foam Wash";
     const vCards = document.querySelectorAll("#vGrid .card");
     const pCards = document.querySelectorAll("#pGrid .card");
+
     function refresh() {
       pCards.forEach(c => { c.querySelector(".p-price").textContent = (parseInt(c.dataset.base) + mult) + " AED"; });
       document.getElementById("total").textContent = (base + mult) + " AED";
       document.getElementById("sumText").textContent = "Estimated Total (" + vName + " • " + pName + ")";
     }
-    vCards.forEach(c => c.onclick = () => { vCards.forEach(x => x.classList.remove("active")); c.classList.add("active"); mult = parseInt(c.dataset.mult); vName = c.dataset.name; refresh(); });
-    pCards.forEach(c => c.onclick = () => { pCards.forEach(x => x.classList.remove("active")); c.classList.add("active"); base = parseInt(c.dataset.base); pName = c.dataset.pkg; refresh(); });
+
+    vCards.forEach(c => c.onclick = () => {
+      vCards.forEach(x => x.classList.remove("active"));
+      c.classList.add("active");
+      mult = parseInt(c.dataset.mult);
+      vName = c.dataset.name;
+      refresh();
+    });
+
+    pCards.forEach(c => c.onclick = () => {
+      pCards.forEach(x => x.classList.remove("active"));
+      c.classList.add("active");
+      base = parseInt(c.dataset.base);
+      pName = c.dataset.pkg;
+      refresh();
+    });
+
+    document.getElementById("waHeroBtn").onclick = (e) => {
+      e.preventDefault();
+      window.open("https://" + domain + "/send?phone=" + phone, "_blank");
+    };
+
     document.getElementById("bookBtn").onclick = () => {
       const area = document.getElementById("area").value.trim() || "Dubai Sports City";
       const slot = document.getElementById("slot").value;
       const msg = "Hello Fixd Mobile Car Wash! I'd like to book:\n• Vehicle: " + vName + "\n• Package: " + pName + " (" + (base + mult) + " AED)\n• Location: " + area + "\n• Time: " + slot;
-      window.open("https://wa.me" + encodeURIComponent(msg), "_blank");
+      window.open("https://" + domain + "/send?phone=" + phone + "&text=" + encodeURIComponent(msg), "_blank");
     };
   </script>
 </body>
-  </html>
-  
+</html>
